@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gemini Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <div class="logo-dot"></div>
+        <span>Gemini Downloader</span>
+      </div>
+    </div>
+
+    <div class="scroll-section">
+      <button id="scrollTopBtn" class="btn btn-scroll">⬆ Scroll Top</button>
+      <button id="stopScrollBtn" class="btn btn-scroll btn-stop hidden">⏹ Stop</button>
+    </div>
+
+    <div class="input-section">
+      <label class="input-label">
+        <span>Jumlah gambar:</span>
+        <input type="number" id="totalInput" value="10" min="1" max="500" placeholder="50">
+      </label>
+      <button id="scanBtn" class="btn btn-outline btn-small">🔍 Scan</button>
+    </div>
+
+    <div class="input-section">
+      <label class="input-label">
+        <span>Delay antar download (ms):</span>
+        <input type="number" id="delayInput" value="5000" min="1000" max="30000" step="1000">
+      </label>
+    </div>
+
+    <div class="progress-section" id="progressSection">
+      <div class="progress-header">
+        <span>Progress</span>
+        <span id="progressText">0/0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div id="statusText" class="status-text">Ready</div>
+    </div>
+
+    <div class="report-section hidden" id="reportSection">
+      <div class="report-title">📊 Report</div>
+      <div class="report-row success">✓ Berhasil: <span id="reportSuccess">0</span></div>
+      <div class="report-row failed">✗ Gagal: <span id="reportFailed">0</span></div>
+      <div class="report-failed-list" id="reportFailedList"></div>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn btn-primary">▶ Start</button>
+      <button id="pauseBtn" class="btn btn-secondary hidden">⏸ Pause</button>
+      <button id="resetBtn" class="btn btn-outline">↺ Reset</button>
+    </div>
+
+    <div class="status" id="status">
+      <div class="status-dot"></div>
+      <span>Open Gemini</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
